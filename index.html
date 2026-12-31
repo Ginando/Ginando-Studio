@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<!--
+  GINANDO STUDIO | index.html
+  Dit bestand bevat de volledige INHOUD van de website.
+  De vormgeving staat in css/style.css en de interactie in js/main.js.
+
+  Inhoud:
+     1. Navigatie          6. Werkwijze
+     2. Hero               7. Over mij
+     3. Diensten           8. Veelgestelde vragen
+     4. AI-demo            9. Contact
+     5. Projecten         10. Footer
+    Helemaal onderaan: de drie projectvensters
+-->
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Informatie voor zoekmachines -->
+  <title>Ginando Studio | Webdesign &amp; AI-automatisering in Assen</title>
+  <meta name="description" content="Ginando Studio uit Assen bouwt professionele websites en slimme AI-automatiseringen voor ondernemers in Drenthe en daarbuiten. Plan een gratis kennismaking.">
+
+  <!-- Informatie voor als iemand je site deelt, bijvoorbeeld via WhatsApp of LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="Ginando Studio">
+  <meta property="og:title" content="Digitaal ondernemen. Simpel gemaakt.">
+  <meta property="og:description" content="Professionele websites en slimme AI-automatiseringen voor ondernemers. Gemaakt in Assen.">
+
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+
+  <!-- Koppeling met de vormgeving en de interactie -->
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+
+  <!-- Bedrijfsgegevens in een vorm die zoekmachines kunnen lezen -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Ginando Studio",
+    "slogan": "Digital made simple.",
+    "description": "Webdesign en AI-automatisering voor het midden- en kleinbedrijf.",
+    "founder": { "@type": "Person", "name": "Ginando" },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Assen",
+      "addressRegion": "Drenthe",
+      "addressCountry": "NL"
+    },
+    "areaServed": ["Assen", "Drenthe", "Nederland"]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Voor bezoekers die met het toetsenbord navigeren: sla het menu over -->
+  <a class="skip-link" href="#inhoud">Naar de inhoud</a>
+
+
+  <!-- ==================================================
+       1. NAVIGATIE
+       ================================================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="#home" aria-label="Ginando Studio, naar het begin van de pagina">
+        <img src="assets/logos/ginando-studio-logo.png" alt="" width="212" height="40">
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hoofdmenu">
+        <span class="menu-toggle__label">Menu</span>
+        <span class="menu-toggle__icon" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="hoofdmenu" aria-label="Hoofdmenu">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#home" aria-current="true">Home</a></li>
+          <li><a class="site-nav__link" href="#diensten">Diensten</a></li>
+          <li><a class="site-nav__link" href="#projecten">Projecten</a></li>
+          <li><a class="site-nav__link" href="#werkwijze">Werkwijze</a></li>
+          <li><a class="site-nav__link" href="#over-mij">Over mij</a></li>
+        </ul>
+        <a class="button button--primary button--small" href="#contact">Plan een gesprek</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <main id="inhoud">
+
+    <!-- ==================================================
+         2. HERO: het eerste scherm
+         ================================================== -->
+    <section class="hero" id="home" aria-labelledby="hero-titel">
+      <div class="container hero__inner">
+
+        <div class="hero__text">
+          <p class="hero__intro">Webdesign &amp; AI-automatisering uit Assen</p>
+          <h1 class="hero__title" id="hero-titel">
+            Digitaal ondernemen.
+            <span class="text-brand">Simpel gemaakt.</span>
+          </h1>
+          <p class="hero__lead">
+            Ik bouw professionele websites en slimme <span class="no-break">AI-automatiseringen</span> waarmee
+            ondernemers tijd besparen en meer uit hun bedrijf halen.
+          </p>
+          <div class="button-group">
+            <a class="button button--primary" href="#contact">Plan een gratis kennismaking</a>
+            <a class="button button--secondary" href="#projecten">Bekijk mijn werk</a>
+          </div>
+        </div>
+
+        <!-- Klikbaar dashboard. Links de lijst, rechts het gekozen onderdeel. -->
+        <figure class="hero__visual">
+          <div class="workspace" data-tabs>
+            <div class="workspace__bar">
+              <strong class="workspace__name">Aanvragen</strong>
+              <span class="workspace__day">Vandaag</span>
+            </div>
+
+            <div class="workspace__body">
+              <div class="workspace__list" role="tablist" aria-label="Verloop van één klantaanvraag" aria-orientation="vertical">
+                <button class="activity" type="button" role="tab" id="tab-aanvraag" aria-controls="paneel-aanvraag" aria-selected="true">
+                  <span class="activity__title">Nieuwe aanvraag</span>
+                  <span class="activity__meta">Tuinaanleg, familie De Boer</span>
+                  <time class="activity__time" datetime="09:12">09:12</time>
+                </button>
+                <button class="activity" type="button" role="tab" id="tab-antwoord" aria-controls="paneel-antwoord" aria-selected="false" tabindex="-1">
+                  <span class="activity__title">Conceptantwoord</span>
+                  <span class="activity__meta">Klaar om te controleren</span>
+                  <time class="activity__time" datetime="09:13">09:13</time>
+                </button>
+                <button class="activity" type="button" role="tab" id="tab-afspraak" aria-controls="paneel-afspraak" aria-selected="false" tabindex="-1">
+                  <span class="activity__title">Afspraakverzoek</span>
+                  <span class="activity__meta">Donderdag, 14:00 uur</span>
+                  <time class="activity__time" datetime="09:40">09:40</time>
+                </button>
+                <button class="activity" type="button" role="tab" id="tab-afgerond" aria-controls="paneel-afgerond" aria-selected="false" tabindex="-1">
+                  <span class="activity__title">Automatisch afgerond</span>
+                  <span class="activity__meta">Agenda en klantenlijst bijgewerkt</span>
+                  <time class="activity__time" datetime="09:41">09:41</time>
+                </button>
+              </div>
+
+              <div class="workspace__detail">
+                <div class="detail" role="tabpanel" id="paneel-aanvraag" aria-labelledby="tab-aanvraag" tabindex="0">
+                  <p class="detail__from">Van: familie De Boer</p>
+                  <p class="detail__title">Offerte voor onze achtertuin</p>
+                  <p>Wij willen onze achtertuin laten aanleggen, met een terras en veel groen. Kunnen jullie een keer komen kijken?</p>
+                  <p class="status status--new">Nieuw binnen</p>
+                </div>
+
+                <div class="detail" role="tabpanel" id="paneel-antwoord" aria-labelledby="tab-antwoord" tabindex="0" hidden>
+                  <p class="detail__from">Aan: familie De Boer</p>
+                  <p class="detail__title">Re: Offerte voor onze achtertuin</p>
+                  <p>Bedankt voor jullie bericht. We komen graag kijken. Past donderdag om 14:00 uur? Dan nemen we meteen de maten op.</p>
+                  <p class="status status--review">Wacht op jouw controle</p>
+                </div>
+
+                <div class="detail" role="tabpanel" id="paneel-afspraak" aria-labelledby="tab-afspraak" tabindex="0" hidden>
+                  <p class="detail__from">Afspraakverzoek</p>
+                  <p class="detail__title">Tuin bekijken en opmeten</p>
+                  <dl class="detail__facts">
+                    <div><dt>Wanneer</dt><dd>Donderdag, 14:00 uur</dd></div>
+                    <div><dt>Bij</dt><dd>Familie De Boer</dd></div>
+                    <div><dt>Duur</dt><dd>45 minuten</dd></div>
+                  </dl>
+                  <p class="status status--review">Bevestigd door de klant</p>
+                </div>
+
+                <div class="detail" role="tabpanel" id="paneel-afgerond" aria-labelledby="tab-afgerond" tabindex="0" hidden>
+                  <p class="detail__from">Automatische stappen</p>
+                  <p class="detail__title">Alles staat op de juiste plek</p>
+                  <ul class="check-list">
+                    <li>Afspraak in de agenda gezet</li>
+                    <li>Klantgegevens opgeslagen</li>
+                    <li>Herinnering ingepland voor woensdag</li>
+                  </ul>
+                  <p class="status status--done">Afgerond</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="caption">Klikbaar voorbeeld met fictieve gegevens.</figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+
+    <!-- ==================================================
+         3. DIENSTEN
+         ================================================== -->
+    <section class="section services" id="diensten" aria-labelledby="diensten-titel">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="diensten-titel">Alles voor jouw digitale groei.</h2>
+          <p>Van een professionele website tot slimme automatiseringen. Ik help je technologie inzetten waar het echt verschil maakt.</p>
+        </div>
+
+        <!-- Dienst 1: Webdesign -->
+        <article class="service" id="webdesign">
+          <div class="service__text">
+            <h3>Webdesign &amp; Development</h3>
+            <p class="service__lead">Een professionele website die jouw bedrijf laat opvallen en bezoekers helpt om klant te worden.</p>
+            <ul class="check-list check-list--columns">
+              <li>Uniek design op maat</li>
+              <li>Geschikt voor alle apparaten</li>
+              <li>Snelle laadtijden</li>
+              <li>Zoekmachinevriendelijke structuur</li>
+              <li>Gebruiksvriendelijk ontwerp</li>
+              <li>Onderhoud en ondersteuning</li>
+            </ul>
+            <a class="text-link" href="#projecten">Ontdek webdesign</a>
+          </div>
+          <div class="service__visual">
+            <!-- Tekening: dezelfde website op een computer en op een telefoon.
+                 Het huis is één keer getekend (symbol) en wordt twee keer gebruikt (use). -->
+            <svg viewBox="0 0 560 400" width="560" height="400" role="img" aria-label="Voorbeeldwebsite van een fictief bouwbedrijf, op een computerscherm en op een telefoon">
+              <defs>
+                <symbol id="tekening-huis" viewBox="0 0 208 156">
+                  <rect width="208" height="156" fill="#DCE6FB"/>
+                  <circle cx="172" cy="34" r="12" fill="#FFFFFF"/>
+                  <circle cx="22" cy="104" r="20" fill="#A9C0F7"/>
+                  <path d="M22 100v34" stroke="#7E9BE8" stroke-width="3"/>
+                  <path d="M0 132h208v24H0z" fill="#C3D3FA"/>
+                  <path d="M44 72h76v60H44z" fill="#FFFFFF"/>
+                  <path d="M36 74l46-42 46 42z" fill="#101828"/>
+                  <path d="M56 84h18v18H56zM90 84h18v18H90z" fill="#A9C0F7"/>
+                  <path d="M74 110h16v22H74z" fill="#101828"/>
+                  <path d="M120 88h70v44h-70z" fill="#FFFFFF"/>
+                  <path d="M116 82h80v7h-80z" fill="#101828"/>
+                  <path class="fill-brand" d="M128 96h54v36h-54z" fill="#013EFD"/>
+                  <path d="M146 96v36M164 96v36" stroke="#FFFFFF" stroke-width="2"/>
+                </symbol>
+              </defs>
+              <rect class="fill-soft" width="560" height="400" fill="#EEF4FF"/>
+
+              <rect x="32" y="40" width="432" height="300" rx="10" fill="#FFFFFF" stroke="#D5DDEB"/>
+              <path d="M32 80h432" stroke="#E5E7EB"/>
+              <g font-family="Inter, sans-serif" fill="#101828">
+                <text x="52" y="65" font-size="13" font-weight="700">Bouwbedrijf Voorbeeld</text>
+                <text x="262" y="65" font-size="11.5" font-weight="500">Projecten</text>
+                <text x="328" y="65" font-size="11.5" font-weight="500">Werkwijze</text>
+                <text x="52" y="130" font-size="26" font-weight="700" letter-spacing="-0.8">Verbouwen</text>
+                <text x="52" y="158" font-size="26" font-weight="700" letter-spacing="-0.8">zonder</text>
+                <text x="52" y="186" font-size="26" font-weight="700" letter-spacing="-0.8">zorgen.</text>
+              </g>
+              <rect class="fill-brand" x="396" y="50" width="54" height="20" rx="4" fill="#013EFD"/>
+              <text x="423" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">Offerte</text>
+              <rect class="fill-brand" x="52" y="208" width="116" height="30" rx="5" fill="#013EFD"/>
+              <text x="110" y="228" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Plan een bezoek</text>
+              <path d="M440 80h24v145h-24z" fill="#DCE6FB"/>
+              <path d="M440 224.7h24V251h-24z" fill="#C3D3FA"/>
+              <use href="#tekening-huis" x="222" y="80" width="228" height="171"/>
+              <path d="M32 251h432" stroke="#E5E7EB"/>
+              <g font-family="Inter, sans-serif">
+                <g font-size="13" font-weight="650" fill="#101828"><text x="52" y="282">Aanbouw</text><text x="172" y="282">Dakkapel</text><text x="292" y="282">Badkamer</text></g>
+                <g font-size="11.5" fill="#5B667A"><text x="52" y="300">Meer ruimte</text><text x="172" y="300">Extra licht</text><text x="292" y="300">Alles nieuw</text></g>
+              </g>
+
+              <rect x="408" y="164" width="128" height="220" rx="18" fill="#FFFFFF" stroke="#101828" stroke-width="3"/>
+              <text x="422" y="190" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#101828">Voorbeeld</text>
+              <path d="M509 184h13M509 189h13" stroke="#101828" stroke-width="2" stroke-linecap="round"/>
+              <use href="#tekening-huis" x="410" y="201" width="124" height="93"/>
+              <g font-family="Inter, sans-serif" font-size="14" font-weight="700" letter-spacing="-0.4" fill="#101828">
+                <text x="422" y="311">Verbouwen</text><text x="422" y="326">zonder zorgen.</text>
+              </g>
+              <rect class="fill-brand" x="422" y="338" width="100" height="26" rx="5" fill="#013EFD"/>
+              <text x="472" y="355" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">Plan een bezoek</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Dienst 2: AI-automatisering -->
+        <article class="service service--reverse" id="ai-automatisering">
+          <div class="service__text">
+            <h3>AI-automatisering</h3>
+            <p class="service__lead">Laat terugkerende werkzaamheden automatisch uitvoeren, zodat jij meer tijd hebt voor je klanten en je bedrijf.</p>
+            <ul class="check-list check-list--columns">
+              <li>AI-chatbots</li>
+              <li>Automatische <span class="no-break">e-mailverwerking</span></li>
+              <li>Offerteaanvragen verwerken</li>
+              <li>Klantopvolging</li>
+              <li>Afspraken automatiseren</li>
+              <li>Integraties met bestaande systemen</li>
+            </ul>
+            <a class="text-link" href="#demo">Ontdek automatiseringen</a>
+          </div>
+          <div class="service__visual">
+            <!-- Tekening: één e-mail wordt een antwoord, een afspraak en een klantkaart -->
+            <svg viewBox="22 14 520 372" width="560" height="400" role="img" aria-label="Schema: een binnenkomende e-mail wordt verwerkt tot een conceptantwoord, een afspraak en een klantkaart">
+              <rect class="fill-soft" width="560" height="400" fill="#EEF4FF"/>
+              <path class="stroke-brand" d="M176 200h56M328 200h28M356 200V92h28M356 200h28M356 200v108h28" fill="none" stroke="#013EFD" stroke-width="2.5"/>
+              <rect x="40" y="152" width="136" height="96" rx="10" fill="#FFFFFF" stroke="#D5DDEB"/>
+              <path d="M88 178h40v28H88zM88 178l20 16 20-16" fill="none" stroke="#101828" stroke-width="2.5" stroke-linejoin="round"/>
+              <text x="108" y="232" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#101828">E-mail</text>
+              <rect class="fill-brand" x="232" y="152" width="96" height="96" rx="10" fill="#013EFD"/>
+              <path d="M262 186h36M262 198h36M262 210h22" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              <text x="280" y="234" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Verwerken</text>
+              <g fill="#FFFFFF" stroke="#D5DDEB">
+                <rect x="384" y="60" width="140" height="64" rx="10"/>
+                <rect x="384" y="168" width="140" height="64" rx="10"/>
+                <rect x="384" y="276" width="140" height="64" rx="10"/>
+              </g>
+              <g font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#101828">
+                <text x="428" y="97">Antwoord</text>
+                <text x="428" y="205">Afspraak</text>
+                <text x="428" y="313">Klantkaart</text>
+              </g>
+              <g fill="none" stroke="#101828" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M402 84h16v12h-10l-6 5z"/>
+                <path d="M402 192h16v16h-16zM402 198h16M407 189v5M413 189v5"/>
+                <circle cx="410" cy="303" r="4"/>
+                <path d="M402 316c1-5 4-7 8-7s7 2 8 7"/>
+              </g>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==================================================
+         4. INTERACTIEVE AI-DEMO (simulatie)
+         ================================================== -->
+    <section class="section demo" id="demo" aria-labelledby="demo-titel">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="demo-titel">Ontdek wat automatisering voor jou kan doen.</h2>
+          <p>Volg één offerteaanvraag bij een fictief installatiebedrijf, van binnenkomst tot antwoord. Jij bent de eigenaar en hebt het laatste woord.</p>
+        </div>
+
+        <div class="demo__board" data-demo>
+          <p class="demo__notice"><strong>Dit is een simulatie.</strong> Je ziet vooraf geschreven voorbeelden. Er is geen AI-model gekoppeld en er wordt niets verstuurd.</p>
+
+          <ol class="demo__steps">
+            <li class="demo__step" data-demo-step="1">Aanvraag komt binnen</li>
+            <li class="demo__step" data-demo-step="2">Aanvraag wordt gelezen</li>
+            <li class="demo__step" data-demo-step="3">Antwoord wordt opgesteld</li>
+            <li class="demo__step" data-demo-step="4">Jij controleert</li>
+            <li class="demo__step" data-demo-step="5">Afgerond</li>
+          </ol>
+
+          <div class="demo__stage">
+            <!-- Beginscherm -->
+            <div class="demo__panel" data-demo-panel="0">
+              <p class="demo__title">Er staat een aanvraag klaar.</p>
+              <div class="demo__inbox">
+                <strong>Sanne Visser</strong>
+                <span>Offerte voor een airco</span>
+                <span class="demo__inbox-time">Zojuist</span>
+              </div>
+              <p>Start de demonstratie en kijk wat er stap voor stap mee gebeurt.</p>
+            </div>
+
+            <!-- Stap 1 -->
+            <div class="demo__panel" data-demo-panel="1" hidden>
+              <p class="demo__title">Nieuwe e-mail van Sanne Visser</p>
+              <blockquote class="demo__mail">
+                <p>Hallo, wij willen graag een airco in onze slaapkamer van ongeveer 16 m². Kunnen jullie een offerte maken? Ik ben meestal op donderdag thuis.</p>
+                <p>Groet, Sanne Visser</p>
+              </blockquote>
+            </div>
+
+            <!-- Stap 2 -->
+            <div class="demo__panel" data-demo-panel="2" hidden>
+              <p class="demo__title">Dit staat er in de aanvraag</p>
+              <dl class="demo__facts">
+                <div><dt>Soort bericht</dt><dd>Offerteaanvraag</dd></div>
+                <div><dt>Onderwerp</dt><dd>Airco in de slaapkamer</dd></div>
+                <div><dt>Ruimte</dt><dd>Ongeveer 16 m²</dd></div>
+                <div><dt>Voorkeursdag</dt><dd>Donderdag</dd></div>
+                <div><dt>Ontbreekt nog</dt><dd>Foto van de buitenmuur</dd></div>
+              </dl>
+            </div>
+
+            <!-- Stap 3 -->
+            <div class="demo__panel" data-demo-panel="3" hidden>
+              <p class="demo__title">Het conceptantwoord</p>
+              <p class="demo__draft" data-demo-draft>Beste Sanne, bedankt voor je aanvraag. We maken graag een offerte voor een airco in je slaapkamer. Kun je ons een foto sturen van de buitenmuur? Dan zien we waar het buitendeel kan komen. We kunnen donderdag langskomen om alles op te meten. Past 10:00 uur?</p>
+            </div>
+
+            <!-- Stap 4: de bezoeker mag de tekst aanpassen -->
+            <div class="demo__panel" data-demo-panel="4" hidden>
+              <p class="demo__title">Klopt dit antwoord?</p>
+              <label class="demo__label" for="demo-antwoord">Pas de tekst aan als je wilt</label>
+              <textarea class="demo__editor" id="demo-antwoord" rows="7">Beste Sanne, bedankt voor je aanvraag. We maken graag een offerte voor een airco in je slaapkamer. Kun je ons een foto sturen van de buitenmuur? Dan zien we waar het buitendeel kan komen. We kunnen donderdag langskomen om alles op te meten. Past 10:00 uur?</textarea>
+              <button class="button button--primary" type="button" data-demo-approve>Antwoord goedkeuren</button>
+            </div>
+
+            <!-- Stap 5 -->
+            <div class="demo__panel" data-demo-panel="5" hidden>
+              <p class="demo__title">Antwoord goedgekeurd</p>
+              <p>In een echte automatisering gebeurt nu dit:</p>
+              <ul class="check-list">
+                <li>Sanne ontvangt het antwoord</li>
+                <li>Donderdag om 10:00 uur staat voorlopig in de agenda</li>
+                <li>De aanvraag staat in de klantenlijst</li>
+              </ul>
+              <a class="text-link" href="#contact">Bespreek wat dit voor jouw bedrijf kan doen</a>
+            </div>
+          </div>
+
+          <div class="demo__controls">
+            <button class="button button--primary" type="button" data-demo-start>Start de demonstratie</button>
+            <button class="button button--secondary" type="button" data-demo-restart hidden>Opnieuw starten</button>
+            <!-- Schermlezers lezen hier voor welke stap bezig is -->
+            <p class="demo__status" role="status" data-demo-status></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================================================
+         5. PROJECTEN
+         De knoppen openen een projectvenster (onderaan dit bestand).
+         ================================================== -->
+    <section class="section projects" id="projecten" aria-labelledby="projecten-titel">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="projecten-titel">Van idee naar digitaal resultaat.</h2>
+          <p>Deze drie concepten heb ik ontworpen om te laten zien wat er mogelijk is. De bedrijven zijn fictief.</p>
+        </div>
+
+        <!-- Project 1: hovenier -->
+        <article class="project project--garden">
+          <div class="project__preview" aria-hidden="true">
+            <div class="mini mini--garden">
+              <div class="mini__nav"><strong>Loof &amp; Lijn</strong><span>Tuinen</span><span>Aanpak</span><span>Offerte</span></div>
+              <div class="mini__hero">
+                <div>
+                  <p class="mini__title">Een tuin die klopt, van boven bekeken.</p>
+                  <span class="mini__button">Vraag een offerte aan</span>
+                </div>
+                <!-- Tuinontwerp van bovenaf -->
+                <svg viewBox="0 0 360 260" width="360" height="260">
+                  <rect width="360" height="260" fill="#C9D6B4"/>
+                  <rect width="360" height="58" fill="#E9E4D8"/>
+                  <path d="M0 58h360" stroke="#5B6350" stroke-width="3"/>
+                  <rect x="24" y="58" width="150" height="74" fill="#CFC6B4"/>
+                  <path d="M61 58v74M98 58v74M135 58v74M24 95h150" stroke="#B7AD98"/>
+                  <rect x="216" y="86" width="112" height="60" fill="#8FB3B5"/>
+                  <path d="M228 104h38M250 124h54" stroke="#B9D2D3" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M174 118h28v104h126" fill="none" stroke="#E9E4D8" stroke-width="16"/>
+                  <g fill="#476B45"><circle cx="52" cy="198" r="34"/><circle cx="112" cy="222" r="24"/><circle cx="334" cy="180" r="22"/></g>
+                  <g fill="#6D9160"><circle cx="46" cy="192" r="20"/><circle cx="108" cy="217" r="13"/><circle cx="330" cy="176" r="12"/></g>
+                  <g fill="#B5623F"><circle cx="150" cy="168" r="6"/><circle cx="164" cy="180" r="5"/><circle cx="146" cy="186" r="4"/></g>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="project__text">
+            <p class="project__label">Conceptproject</p>
+            <h3>Loof &amp; Lijn</h3>
+            <p class="project__category">Website voor een hoveniersbedrijf</p>
+            <p>Bezoekers bekijken tuinontwerpen van bovenaf en stellen in een paar klikken hun offerteaanvraag samen.</p>
+            <ul class="tag-list" aria-label="Gebruikte technieken">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li>
+            </ul>
+            <button class="button button--secondary" type="button" data-open-project="project-tuin">Bekijk Loof &amp; Lijn</button>
+          </div>
+        </article>
+
+        <!-- Project 2: garage -->
+        <article class="project project--garage">
+          <div class="project__preview" aria-hidden="true">
+            <div class="mini mini--garage">
+              <div class="mini__nav"><strong>Zestienklepper</strong><span>Werkplaats</span><span>Auto’s</span><span>Afspraak</span></div>
+              <div class="mini__hero">
+                <p class="mini__title">Vandaag gebeld, deze week geholpen.</p>
+                <!-- Zijaanzicht van een auto -->
+                <svg viewBox="0 0 480 170" width="480" height="170">
+                  <path d="M0 146h480" stroke="#F2C230" stroke-width="4"/>
+                  <path d="M36 126c-6-26 4-40 34-46l62-10c28-26 54-40 96-40h54c40 0 66 14 92 42l46 10c22 5 28 18 24 44z" fill="#F4F4F1"/>
+                  <path d="M150 72c22-18 42-26 72-26h10v28zM246 46h34c30 0 48 8 68 28H246z" fill="#2A3038"/>
+                  <path d="M239 74v50M44 98h28M414 96h28" stroke="#2A3038" stroke-width="3" stroke-linecap="round"/>
+                  <g fill="#15191E"><circle cx="116" cy="124" r="25"/><circle cx="364" cy="124" r="25"/></g>
+                  <g fill="#A7ADB5"><circle cx="116" cy="124" r="12"/><circle cx="364" cy="124" r="12"/></g>
+                </svg>
+                <div class="mini__slots"><span>Di 09:00</span><span>Di 11:30</span><span class="is-selected">Wo 08:30</span><span>Do 13:00</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="project__text">
+            <p class="project__label">Conceptproject</p>
+            <h3>Zestienklepper</h3>
+            <p class="project__category">Website voor een autobedrijf</p>
+            <p>Een werkplaatsafspraak kiezen en het aanbod bekijken, zonder eerst te hoeven bellen.</p>
+            <ul class="tag-list" aria-label="Gebruikte technieken">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li>
+            </ul>
+            <button class="button button--secondary" type="button" data-open-project="project-garage">Bekijk Zestienklepper</button>
+          </div>
+        </article>
+
+        <!-- Project 3: dashboard -->
+        <article class="project project--dashboard">
+          <div class="project__preview" aria-hidden="true">
+            <div class="mini mini--dashboard">
+              <div class="mini__side"><strong>Klantspoor</strong><span class="is-selected">Klanten</span><span>Taken</span><span>Automatisch</span></div>
+              <div class="mini__columns">
+                <div><p>Nieuw</p><span>Bakkerij Voorbeeld<small>Terugbellen</small></span><span>Fotostudio Voorbeeld<small>Startdatum vragen</small></span></div>
+                <div><p>In gesprek</p><span>Schilder Voorbeeld<small>Offerte sturen</small></span></div>
+                <div><p>Klant</p><span>Fysio Voorbeeld<small>Gesprek plannen</small></span><span>Bouwbedrijf Voorbeeld<small>Tevredenheid checken</small></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="project__text">
+            <p class="project__label">Conceptproject</p>
+            <h3>Klantspoor</h3>
+            <p class="project__category">Dashboard met slimme opvolging</p>
+            <p>Eén overzicht van alle klanten, met een voorstel voor de volgende stap. Zo blijft geen aanvraag liggen.</p>
+            <ul class="tag-list" aria-label="Gebruikte technieken">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li>
+            </ul>
+            <button class="button button--secondary" type="button" data-open-project="project-dashboard">Bekijk Klantspoor</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==================================================
+         6. WERKWIJZE
+         ================================================== -->
+    <section class="section process" id="werkwijze" aria-labelledby="werkwijze-titel">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="werkwijze-titel">Van kennismaking tot lancering.</h2>
+        </div>
+        <ol class="timeline">
+          <li class="timeline__step">
+            <span class="timeline__number" aria-hidden="true">01</span>
+            <h3>Kennismaking</h3>
+            <p>We bespreken jouw bedrijf, wensen en uitdagingen tijdens een vrijblijvend gesprek.</p>
+          </li>
+          <li class="timeline__step">
+            <span class="timeline__number" aria-hidden="true">02</span>
+            <h3>Strategie &amp; ontwerp</h3>
+            <p>Ik vertaal jouw ideeën naar een concreet plan en een ontwerp dat bij je bedrijf past.</p>
+          </li>
+          <li class="timeline__step">
+            <span class="timeline__number" aria-hidden="true">03</span>
+            <h3>Ontwikkeling</h3>
+            <p>Ik bouw jouw website of digitale oplossing en houd je tijdens het proces op de hoogte.</p>
+          </li>
+          <li class="timeline__step">
+            <span class="timeline__number" aria-hidden="true">04</span>
+            <h3>Lancering &amp; ondersteuning</h3>
+            <p>Na uitgebreid testen gaat jouw oplossing live. Ook daarna kun je bij mij terecht: ondersteuning zit in het maandelijkse onderhoud.</p>
+          </li>
+        </ol>
+        <div class="process__next">
+          <p>Benieuwd wat er voor jouw bedrijf mogelijk is?</p>
+          <a class="button button--primary" href="#contact">Plan een gratis kennismaking</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================================================
+         7. OVER MIJ
+         ================================================== -->
+    <section class="section about" id="over-mij" aria-labelledby="over-mij-titel">
+      <div class="container about__inner">
+        <!--
+          JOUW FOTO TOEVOEGEN (later):
+          1. Zet je foto in assets/images, bijvoorbeeld ginando.jpg
+          2. Vervang de regel met <img ...> hieronder door:
+             <img src="assets/images/ginando.jpg" alt="Ginando, oprichter van Ginando Studio" width="640" height="800" loading="lazy">
+          3. Verander "about__visual about__visual--brand" in "about__visual"
+        -->
+        <div class="about__visual about__visual--brand">
+          <img src="assets/logos/gs-symbool.png" alt="" width="320" height="258" loading="lazy">
+        </div>
+
+        <div class="about__text">
+          <h2 id="over-mij-titel">Het gezicht achter Ginando Studio.</h2>
+          <p class="about__lead">Hoi, ik ben Ginando, een jonge ondernemer uit Assen met een passie voor AI, technologie en creativiteit.</p>
+          <p>Ik ben Ginando Studio begonnen omdat ik andere ondernemers wil laten profiteren van moderne technologie. Veel bedrijven weten dat er meer kan, maar niet waar ze moeten beginnen. Daar help ik bij.</p>
+          <p>Een digitale oplossing moet voor mij drie dingen zijn: toegankelijk, begrijpelijk en waardevol. Ik leg je dus in gewone taal uit wat ik maak en waarom. Heb je iets niet nodig, dan zeg ik dat ook.</p>
+
+          <dl class="about__values">
+            <div><dt>Direct contact</dt><dd>Je overlegt met mij, de persoon die het ook bouwt.</dd></div>
+            <div><dt>Duidelijke taal</dt><dd>Geen vakjargon, wel een helder antwoord.</dd></div>
+            <div><dt>Praktische oplossingen</dt><dd>We beginnen bij wat jou in je werk echt helpt.</dd></div>
+            <div><dt>Persoonlijke aandacht</dt><dd>Jouw bedrijf is het uitgangspunt, geen standaardpakket.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================================================
+         8. VEELGESTELDE VRAGEN
+         <details> is een uitklapblok dat de browser zelf al begrijpt.
+         ================================================== -->
+    <section class="section faq" id="vragen" aria-labelledby="vragen-titel">
+      <div class="container faq__inner">
+        <div class="section-head">
+          <h2 id="vragen-titel">Veelgestelde vragen</h2>
+          <p>Staat je vraag er niet bij? <a href="#contact">Stel hem aan mij</a>.</p>
+        </div>
+
+        <div class="faq__list">
+          <details class="faq__item">
+            <summary>Wat kost een professionele website?</summary>
+            <div class="faq__answer"><p>Dat hangt af van het aantal pagina’s, het ontwerp en de functies die je nodig hebt. Na een kennismaking weet ik wat je zoekt en krijg je een voorstel met een duidelijke prijs. Daarin staat ook het maandbedrag voor onderhoud, zodat je vooraf weet waar je aan toe bent.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Hoe lang duurt het bouwen van een website?</summary>
+            <div class="faq__answer"><p>Een website van één pagina is sneller klaar dan een uitgebreide site met veel functies. Ook telt mee hoe snel teksten en foto’s beschikbaar zijn. In het voorstel krijg je een planning die bij jouw project past.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Wat is AI-automatisering?</summary>
+            <div class="faq__answer"><p>Bij AI-automatisering neemt software terugkerend werk van je over. Denk aan het lezen van een offerteaanvraag en het klaarzetten van een antwoord. Jij bepaalt wat automatisch mag en wat je eerst zelf wilt controleren.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Kan ik mijn bestaande website laten verbeteren?</summary>
+            <div class="faq__answer"><p>Ja. Ik bekijk eerst hoe je website nu is gebouwd en wat beter kan. Daarna vertel ik je of aanpassen verstandig is, of dat een nieuwe website je meer oplevert.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Kan ik mijn website zelf aanpassen?</summary>
+            <div class="faq__answer"><p>Dat kan, als we daar bij de bouw rekening mee houden. Vertel me vooraf welke onderdelen je zelf wilt wijzigen, zoals teksten of foto’s. Dan kies ik een oplossing die daarbij past.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Bied je ook onderhoud aan?</summary>
+            <div class="faq__answer"><p>Ja. Voor een vast bedrag per maand zorg ik voor de hosting van je website, los ik fouten op en voer ik kleine aanpassingen uit. Hosting is de plek op internet waar je website staat. Voor grotere uitbreidingen krijg je vooraf een apart voorstel.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Werk je alleen met bedrijven uit Assen?</summary>
+            <div class="faq__answer"><p>Nee. Ik werk vanuit Assen voor ondernemers in Drenthe en de rest van Nederland. Overleggen kan ook online.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Is een kennismakingsgesprek gratis?</summary>
+            <div class="faq__answer"><p>Ja, het gesprek is gratis en je zit nergens aan vast. We bespreken wat je wilt bereiken en of ik je daarbij kan helpen.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Wat heb ik nodig om te beginnen?</summary>
+            <div class="faq__answer"><p>Een idee of een probleem dat je wilt oplossen is genoeg. Heb je al een logo, teksten, foto’s of voorbeelden van websites die je mooi vindt? Neem die dan mee naar het gesprek.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================================================
+         9. CONTACT
+         De verzendknop staat uit (disabled) tot we in fase 5 de
+         controle van het formulier bouwen. Zo kunnen er nu geen
+         persoonsgegevens worden verstuurd.
+         ================================================== -->
+    <section class="section contact" id="contact" aria-labelledby="contact-titel">
+      <div class="container contact__inner">
+        <div class="contact__text">
+          <h2 id="contact-titel">Klaar voor de volgende stap?</h2>
+          <p class="contact__lead">Vertel me over jouw ideeën en ontdek wat ik voor jouw bedrijf kan betekenen.</p>
+          <h3 class="contact__steps-title">Zo gaat het verder</h3>
+          <ol class="contact__steps">
+            <li>Ik lees je bericht en verdiep me in je vraag.</li>
+            <li>Ik neem contact met je op om een gesprek te plannen.</li>
+            <li>We maken kennis, gratis en vrijblijvend.</li>
+          </ol>
+          <p class="contact__place">Ginando Studio, Assen</p>
+        </div>
+
+        <form class="contact-form" id="contactformulier" method="post" autocomplete="on" aria-describedby="formulier-melding">
+          <p class="form-notice" id="formulier-melding"><strong>Dit is een testformulier.</strong> Je gegevens worden niet verstuurd en niet opgeslagen.</p>
+
+          <div class="field">
+            <label for="naam">Naam</label>
+            <input type="text" id="naam" name="naam" autocomplete="name" required aria-describedby="fout-naam">
+            <p class="field__error" id="fout-naam" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="bedrijfsnaam">Bedrijfsnaam</label>
+            <input type="text" id="bedrijfsnaam" name="bedrijfsnaam" autocomplete="organization" required aria-describedby="fout-bedrijfsnaam">
+            <p class="field__error" id="fout-bedrijfsnaam" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="email">E-mailadres</label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="fout-email">
+            <p class="field__error" id="fout-email" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="telefoon">Telefoonnummer (optioneel)</label>
+            <input type="tel" id="telefoon" name="telefoon" autocomplete="tel" aria-describedby="fout-telefoon">
+            <p class="field__error" id="fout-telefoon" hidden></p>
+          </div>
+
+          <div class="field field--wide">
+            <label for="dienst">Gewenste dienst</label>
+            <select id="dienst" name="dienst" required aria-describedby="fout-dienst">
+              <option value="">Maak een keuze</option>
+              <option value="website">Website laten maken</option>
+              <option value="ai-automatisering">AI-automatisering</option>
+              <option value="verbeteren">Bestaande website verbeteren</option>
+              <option value="anders">Anders</option>
+            </select>
+            <p class="field__error" id="fout-dienst" hidden></p>
+          </div>
+
+          <div class="field field--wide">
+            <label for="bericht">Bericht</label>
+            <textarea id="bericht" name="bericht" rows="6" required aria-describedby="fout-bericht"></textarea>
+            <p class="field__error" id="fout-bericht" hidden></p>
+          </div>
+
+          <div class="field field--wide">
+            <button class="button button--primary" type="submit" disabled>Verstuur mijn aanvraag</button>
+            <p class="form-status" role="status" data-form-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ==================================================
+       10. FOOTER
+       ================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <img src="assets/logos/ginando-studio-logo.png" alt="Ginando Studio" width="212" height="40" loading="lazy">
+          <p lang="en">Digital made simple.</p>
+          <p>Assen, Nederland</p>
+        </div>
+
+        <nav aria-labelledby="footer-pagina">
+          <p class="site-footer__title" id="footer-pagina">Op deze pagina</p>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#projecten">Projecten</a></li>
+            <li><a href="#werkwijze">Werkwijze</a></li>
+            <li><a href="#over-mij">Over mij</a></li>
+            <li><a href="#vragen">Veelgestelde vragen</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-diensten">
+          <p class="site-footer__title" id="footer-diensten">Diensten</p>
+          <ul>
+            <li><a href="#webdesign">Webdesign &amp; Development</a></li>
+            <li><a href="#ai-automatisering">AI-automatisering</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="site-footer__bottom">
+        <!-- JavaScript zet hier straks automatisch het actuele jaar neer -->
+        <p>© <span data-year>2026</span> Ginando Studio</p>
+        <!-- Dit worden links zodra de definitieve teksten klaar zijn -->
+        <ul class="site-footer__legal">
+          <li>Privacyverklaring (in voorbereiding)</li>
+          <li>Algemene voorwaarden (in voorbereiding)</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ==================================================
+       PROJECTVENSTERS
+       Een <dialog> is een venster dat pas verschijnt als je
+       op een projectknop klikt. Tot die tijd is het onzichtbaar.
+       ================================================== -->
+
+  <!-- Venster 1: Loof & Lijn -->
+  <dialog class="project-dialog" id="project-tuin" aria-labelledby="venster-tuin-titel">
+    <div class="project-dialog__head">
+      <div>
+        <p class="project__label">Conceptproject</p>
+        <h2 id="venster-tuin-titel">Loof &amp; Lijn</h2>
+      </div>
+      <button class="button button--secondary button--small" type="button" data-close-project>Sluiten</button>
+    </div>
+    <p>Een hoveniersbedrijf verkoopt iets dat er nog niet is. Daarom staat het ontwerp van bovenaf centraal. Kies hieronder een tuin en stel een aanvraag samen.</p>
+
+    <div class="concept concept--garden">
+      <p class="concept__title">Kies een tuin die je aanspreekt</p>
+      <div class="garden-gallery" role="group" aria-label="Tuinontwerpen">
+        <button class="garden" type="button" data-garden="Stadstuin" aria-pressed="true">
+          <svg viewBox="0 0 240 180" width="240" height="180" aria-hidden="true">
+            <rect width="240" height="180" fill="#CFC6B4"/>
+            <path d="M0 45h240M0 90h240M0 135h240M60 0v180M120 0v180M180 0v180" stroke="#B7AD98"/>
+            <rect x="16" y="16" width="44" height="148" fill="#6D9160"/>
+            <rect x="180" y="16" width="44" height="80" fill="#6D9160"/>
+            <g fill="#476B45"><circle cx="38" cy="40" r="18"/><circle cx="38" cy="92" r="15"/><circle cx="38" cy="140" r="19"/><circle cx="202" cy="56" r="20"/></g>
+            <rect x="96" y="62" width="52" height="34" rx="2" fill="#7C5B41"/>
+          </svg>
+          <span>Stadstuin</span>
+        </button>
+        <button class="garden" type="button" data-garden="Watertuin" aria-pressed="false">
+          <svg viewBox="0 0 240 180" width="240" height="180" aria-hidden="true">
+            <rect width="240" height="180" fill="#C9D6B4"/>
+            <rect x="34" y="52" width="172" height="58" fill="#8FB3B5"/>
+            <path d="M52 72h54M88 92h74" stroke="#B9D2D3" stroke-width="3" stroke-linecap="round"/>
+            <rect x="106" y="0" width="26" height="180" fill="#A98462"/>
+            <path d="M106 18h26M106 36h26M106 54h26M106 72h26M106 90h26M106 108h26M106 126h26M106 144h26M106 162h26" stroke="#8A6847"/>
+            <g fill="#476B45"><circle cx="40" cy="146" r="22"/><circle cx="204" cy="142" r="26"/><circle cx="200" cy="24" r="16"/></g>
+          </svg>
+          <span>Watertuin</span>
+        </button>
+        <button class="garden" type="button" data-garden="Bloementuin" aria-pressed="false">
+          <svg viewBox="0 0 240 180" width="240" height="180" aria-hidden="true">
+            <rect width="240" height="180" fill="#C9D6B4"/>
+            <path d="M-10 150C60 150 70 60 130 70s60 70 130 20" fill="none" stroke="#E9E4D8" stroke-width="22"/>
+            <g fill="#476B45"><circle cx="42" cy="48" r="28"/><circle cx="204" cy="150" r="24"/></g>
+            <g fill="#B5623F"><circle cx="98" cy="28" r="7"/><circle cx="118" cy="40" r="5"/><circle cx="104" cy="140" r="7"/><circle cx="124" cy="152" r="6"/></g>
+            <g fill="#D9A441"><circle cx="84" cy="42" r="5"/><circle cx="138" cy="26" r="6"/><circle cx="118" cy="130" r="5"/><circle cx="146" cy="142" r="7"/></g>
+          </svg>
+          <span>Bloementuin</span>
+        </button>
+      </div>
+
+      <fieldset class="choice">
+        <legend>Wat wil je laten doen?</legend>
+        <label><input type="radio" name="tuin-werk" value="ontwerp en aanleg" checked> Ontwerp en aanleg</label>
+        <label><input type="radio" name="tuin-werk" value="alleen een ontwerp"> Alleen een ontwerp</label>
+        <label><input type="radio" name="tuin-werk" value="onderhoud"> Onderhoud</label>
+      </fieldset>
+
+      <button class="concept__button" type="button" data-garden-submit>Stel mijn aanvraag samen</button>
+      <p class="concept__result" role="status" data-garden-result></p>
+    </div>
+    <p class="caption">Werkend voorbeeld. Er wordt geen echte aanvraag verstuurd.</p>
+  </dialog>
+
+  <!-- Venster 2: Zestienklepper -->
+  <dialog class="project-dialog" id="project-garage" aria-labelledby="venster-garage-titel">
+    <div class="project-dialog__head">
+      <div>
+        <p class="project__label">Conceptproject</p>
+        <h2 id="venster-garage-titel">Zestienklepper</h2>
+      </div>
+      <button class="button button--secondary button--small" type="button" data-close-project>Sluiten</button>
+    </div>
+    <p>Klanten van een garage willen vooral weten wanneer ze terechtkunnen. Daarom staan de vrije momenten direct in beeld. Daaronder vind je het aanbod.</p>
+
+    <div class="concept concept--garage">
+      <p class="concept__title">Kies een moment voor je afspraak</p>
+      <div class="slots" role="group" aria-label="Vrije momenten">
+        <button type="button" data-slot="dinsdag om 09:00 uur" aria-pressed="false">Di 09:00</button>
+        <button type="button" data-slot="dinsdag om 11:30 uur" aria-pressed="false">Di 11:30</button>
+        <button type="button" data-slot="woensdag om 08:30 uur" aria-pressed="false">Wo 08:30</button>
+        <button type="button" data-slot="donderdag om 13:00 uur" aria-pressed="false">Do 13:00</button>
+        <button type="button" data-slot="vrijdag om 10:00 uur" aria-pressed="false">Vr 10:00</button>
+      </div>
+      <p class="concept__result" role="status" data-slot-result></p>
+
+      <p class="concept__title">Auto’s op voorraad</p>
+      <div class="filters" role="group" aria-label="Filter op brandstof">
+        <button type="button" data-car-filter="alle" aria-pressed="true">Alle</button>
+        <button type="button" data-car-filter="benzine" aria-pressed="false">Benzine</button>
+        <button type="button" data-car-filter="elektrisch" aria-pressed="false">Elektrisch</button>
+      </div>
+      <ul class="cars">
+        <li class="car" data-fuel="benzine"><strong>Compacte stadsauto</strong><span>Benzine, handgeschakeld</span><span>5 deuren</span></li>
+        <li class="car" data-fuel="elektrisch"><strong>Elektrische hatchback</strong><span>Elektrisch, automaat</span><span>5 deuren</span></li>
+        <li class="car" data-fuel="benzine"><strong>Ruime stationwagen</strong><span>Benzine, automaat</span><span>5 deuren</span></li>
+        <li class="car" data-fuel="elektrisch"><strong>Elektrische bestelwagen</strong><span>Elektrisch, automaat</span><span>2 zitplaatsen</span></li>
+      </ul>
+    </div>
+    <p class="caption">Werkend voorbeeld met fictieve auto’s. Er wordt geen echte afspraak gemaakt.</p>
+  </dialog>
+
+  <!-- Venster 3: Klantspoor -->
+  <dialog class="project-dialog" id="project-dashboard" aria-labelledby="venster-dashboard-titel">
+    <div class="project-dialog__head">
+      <div>
+        <p class="project__label">Conceptproject</p>
+        <h2 id="venster-dashboard-titel">Klantspoor</h2>
+      </div>
+      <button class="button button--secondary button--small" type="button" data-close-project>Sluiten</button>
+    </div>
+    <p>Kleine bedrijven verliezen klanten doordat een opvolging blijft liggen. Klantspoor zet bij iedere klant een voorstel voor de volgende stap klaar. In dit concept zijn die voorstellen vooraf geschreven.</p>
+
+    <div class="concept concept--dashboard">
+      <div class="filters" role="group" aria-label="Filter op status">
+        <button type="button" data-client-filter="alle" aria-pressed="true">Alle klanten</button>
+        <button type="button" data-client-filter="nieuw" aria-pressed="false">Nieuw</button>
+        <button type="button" data-client-filter="gesprek" aria-pressed="false">In gesprek</button>
+        <button type="button" data-client-filter="klant" aria-pressed="false">Klant</button>
+      </div>
+      <div class="table-scroll" role="region" aria-label="Klantenlijst" tabindex="0">
+        <table class="clients">
+          <thead>
+            <tr><th scope="col">Klant</th><th scope="col">Status</th><th scope="col">Voorgestelde stap</th><th scope="col">Actie</th></tr>
+          </thead>
+          <tbody>
+            <tr data-client="nieuw"><th scope="row">Bakkerij Voorbeeld</th><td>Nieuw</td><td>Bel terug over de aanvraag</td><td><button type="button" data-client-done aria-label="Stap voor Bakkerij Voorbeeld afronden">Afronden</button></td></tr>
+            <tr data-client="nieuw"><th scope="row">Fotostudio Voorbeeld</th><td>Nieuw</td><td>Vraag naar de gewenste startdatum</td><td><button type="button" data-client-done aria-label="Stap voor Fotostudio Voorbeeld afronden">Afronden</button></td></tr>
+            <tr data-client="gesprek"><th scope="row">Schilder Voorbeeld</th><td>In gesprek</td><td>Stuur de aangepaste offerte</td><td><button type="button" data-client-done aria-label="Stap voor Schilder Voorbeeld afronden">Afronden</button></td></tr>
+            <tr data-client="klant"><th scope="row">Fysio Voorbeeld</th><td>Klant</td><td>Plan het halfjaarlijkse gesprek</td><td><button type="button" data-client-done aria-label="Stap voor Fysio Voorbeeld afronden">Afronden</button></td></tr>
+            <tr data-client="klant"><th scope="row">Bouwbedrijf Voorbeeld</th><td>Klant</td><td>Controleer of alles naar wens is</td><td><button type="button" data-client-done aria-label="Stap voor Bouwbedrijf Voorbeeld afronden">Afronden</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="concept__result" role="status" data-client-result></p>
+    </div>
+    <p class="caption">Werkend voorbeeld met fictieve bedrijven.</p>
+  </dialog>
+
+</body>
+</html>
